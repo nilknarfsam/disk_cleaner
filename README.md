@@ -11,7 +11,7 @@
 
 [![Build .NET](https://img.shields.io/badge/.NET-9.0--windows-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
 [![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%20%7C%2011-0078D4?style=flat-square&logo=windows)](https://microsoft.com)
-[![Versão](https://img.shields.io/badge/Versão-v2.1.0-emerald?style=flat-square)](https://github.com/nilknarfsam/disk_cleaner/releases)
+[![Versão](https://img.shields.io/badge/Versão-v2.2.0-emerald?style=flat-square)](https://github.com/nilknarfsam/disk_cleaner/releases)
 [![Licença](https://img.shields.io/badge/Licença-MIT-blue?style=flat-square)](LICENSE)
 
 Utilitário desktop de alta performance para **Windows 10 e 11** desenvolvido em **C# e .NET 9 WPF**. Projetado para identificar exclusivamente discos conectados via USB (pendrives, HDs e SSDs externos) e permitir a **limpeza total** ou **formatação rápida** em lote, com proteções estritas contra apagamento acidental de discos do sistema.

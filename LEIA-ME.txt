@@ -1,0 +1,27 @@
+LIMPADOR USB 2.2.0 — limpar e formatar HD, SSD e pendrive USB
+
+ANTES DE COMEÇAR
+- Rode o Limpador_USB.exe. Ele pede administrador (o diskpart exige).
+- Não precisa instalar nada: o exe já traz o .NET dentro.
+- Só aparecem discos ligados por USB. O disco do Windows (boot e sistema), discos
+  somente leitura e discos offline nunca aparecem e nunca são apagados.
+
+COMO USAR
+1. Ligue o disco USB e espere ele aparecer na lista (atualiza sozinha a cada 3 s).
+2. Marque o disco (ou mais de um).
+3. Escolha o modo:
+   - "Limpar disco e deixar Não Alocado": apaga tudo e deixa o disco sem partição.
+   - "Formatação rápida": apaga tudo, cria uma partição GPT e formata (NTFS, exFAT ou FAT32),
+     com o rótulo e a letra que você escolher. FAT32 só serve para disco de até 32 GB;
+     acima disso use exFAT ou NTFS.
+4. Clique em "Executar nos discos selecionados" e confira na janela de confirmação o nome, o tamanho e o número do disco e confirme.
+   ATENÇÃO: tudo o que está no disco é apagado. Não dá para desfazer.
+5. Não retire o disco até aparecer "Concluído".
+
+CUIDADO
+- Não troque discos USB entre a confirmação e o fim da operação: o app confere o número
+  do disco de novo antes de apagar, mas não o número de série.
+
+SE DER ERRO
+- O app grava o log em %TEMP%\Limpador_USB_logs\ e mostra o caminho (dá para copiar).
+- "Acesso negado": feche o Explorer ou programas abertos no disco e tente de novo.
