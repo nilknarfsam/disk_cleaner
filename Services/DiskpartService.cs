@@ -1,7 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -16,7 +18,11 @@ namespace Limpador_USB.Services
             string label = "FORMATADO",
             string customLetter = "Automática")
         {
-            string safeLabel = label.Replace("\"", "").Trim();
+            if (mode is not ("clean_only" or "format_quick")) throw new ArgumentException("Modo inválido.", nameof(mode));
+            if (fsType is not ("NTFS" or "exFAT" or "FAT32")) throw new ArgumentException("Sistema de arquivos inválido.", nameof(fsType));
+            if (customLetter != "Automática" && !(customLetter.Length == 2 && customLetter[0] is >= 'D' and <= 'Z' && customLetter[1] == ':'))
+                throw new ArgumentException("Letra inválida.", nameof(customLetter));
+            string safeLabel = new string(label.Where(c => !char.IsControl(c) && c != '"').ToArray()).Trim();
             if (safeLabel.Length > 32) safeLabel = safeLabel.Substring(0, 32);
             if (string.IsNullOrEmpty(safeLabel)) safeLabel = "FORMATADO";
 
@@ -54,12 +60,14 @@ namespace Limpador_USB.Services
 
         public static async Task<(bool success, string output)> ExecuteDiskpartAsync(List<string> scriptLines)
         {
-            return await Task.Run(() =>
+            return await Task.Run(async () =>
             {
+                Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+                var oem = Encoding.GetEncoding(CultureInfo.CurrentCulture.TextInfo.OEMCodePage);
                 string tempFile = Path.Combine(Path.GetTempPath(), $"diskpart_script_{Guid.NewGuid():N}.txt");
                 try
                 {
-                    File.WriteAllLines(tempFile, scriptLines, Encoding.UTF8);
+                    File.WriteAllLines(tempFile, scriptLines, oem);
 
                     var psi = new ProcessStartInfo
                     {
@@ -69,17 +77,18 @@ namespace Limpador_USB.Services
                         RedirectStandardError = true,
                         UseShellExecute = false,
                         CreateNoWindow = true,
-                        StandardOutputEncoding = Encoding.UTF8
+                        StandardOutputEncoding = oem,
+                        StandardErrorEncoding = oem
                     };
 
                     using var process = Process.Start(psi);
                     if (process == null) return (false, "Falha ao iniciar diskpart.");
 
-                    string stdout = process.StandardOutput.ReadToEnd();
-                    string stderr = process.StandardError.ReadToEnd();
-                    process.WaitForExit();
+                    var stdout = process.StandardOutput.ReadToEndAsync();
+                    var stderr = process.StandardError.ReadToEndAsync();
+                    await process.WaitForExitAsync();
 
-                    string fullOutput = (stdout + "\n" + stderr).Trim();
+                    string fullOutput = ((await stdout) + "\n" + (await stderr)).Trim();
                     return (process.ExitCode == 0, fullOutput);
                 }
                 finally
@@ -96,7 +105,7 @@ namespace Limpador_USB.Services
         {
             string logDir = Path.Combine(Environment.GetEnvironmentVariable("TEMP") ?? ".", "Limpador_USB_logs");
             Directory.CreateDirectory(logDir);
-            string logPath = Path.Combine(logDir, $"diskpart_{DateTime.Now:yyyyMMdd_HHmmss}.log");
+            string logPath = Path.Combine(logDir, $"diskpart_{DateTime.Now:yyyyMMdd_HHmmss_fff}_{Guid.NewGuid():N}.log");
             File.WriteAllText(logPath, content, Encoding.UTF8);
             return logPath;
         }

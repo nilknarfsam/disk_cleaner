@@ -1,4 +1,4 @@
-# MEMORY.md — Memória e Linha do Tempo do Projeto
+﻿# MEMORY.md — Memória e Linha do Tempo do Projeto
 
 ## 📜 Histórico de Decisões e Versões
 
@@ -57,8 +57,28 @@
 
 ## 🛠️ Estado Atual do Repositório
 
-- **Status**: Compilando sem avisos ou erros (`v2.2.0`).
+- **Status**: v3.0.0; build Release e testes xUnit verificados.
 - **Ramo Principal**: `main` no GitHub ([https://github.com/nilknarfsam/disk_cleaner](https://github.com/nilknarfsam/disk_cleaner)).
-- **Binários**: Executável standalone compilado em `dist/Limpador_USB.exe` e versionado em `releases/Limpador_USB-v2.2.0.exe`.
+- **Binários**: pacote em `dist/LIMPADOR_USB/` e cópia em `releases/Limpador_USB-v3.0.0.exe`.
 
+
+
+---
+
+### Versão 3.0.0 (Tela de posto)
+- **Data**: dezembro de 2026.
+- Substituída a tabela de vários discos por máquina de estados para um disco por vez.
+- Limpeza padrão apenas com `diskpart clean`; formatação rápida movida para Configurações.
+- Limpeza automática opcional, desligada a cada abertura, com aviso por sessão, contagem cancelável de 5 s e exclusão de mídia removível ou desconhecida.
+- Revalidação de identidade, número e exclusividade imediatamente antes do diskpart; disco tratado não repete até ser removido.
+- Configuração JSON, histórico CSV com contador diário, saída OEM do diskpart e testes xUnit com dados falsos.
+
+### Rodada 2 — correções e demonstração (dezembro de 2026)
+
+- Automático restrito a `Fixed hard disk media` e `External hard disk media`; demais tipos exigem clique.
+- Um disco tratado só é liberado após dois polls consecutivos sem sua identidade. Polls antigos são descartados por geração ao iniciar e terminar a limpeza.
+- Erro permanece até **Tentar de novo** ou dois polls sem disco. Ao tentar de novo, a janela consulta o disco presente e volta à detecção manual.
+- Modais pausam detecção e tique; falha de consulta permanece visível até um poll bem-sucedido.
+- Tela ajustada para janelas de 640×480 e 720×520, com rolagem no cartão, textos longos truncados com dica completa e botões escuros de ação.
+- `--demonstracao` percorre estados falsos; `--demonstracao=<estado>` congela um estado, inclusive `DetectadoPendrive` e `Configuracoes`, sem acesso a hardware ou persistência.
 

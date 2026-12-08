@@ -1,27 +1,12 @@
-LIMPADOR USB 2.2.0 — limpar e formatar HD, SSD e pendrive USB
+﻿LIMPADOR USB 3.0.0 — posto para um HD por vez
 
-ANTES DE COMEÇAR
-- Rode o Limpador_USB.exe. Ele pede administrador (o diskpart exige).
-- Não precisa instalar nada: o exe já traz o .NET dentro.
-- Só aparecem discos ligados por USB. O disco do Windows (boot e sistema), discos
-  somente leitura e discos offline nunca aparecem e nunca são apagados.
+1. Abra o Limpador_USB.exe como administrador.
+2. Conecte somente o HD ou SSD a limpar no adaptador USB.
+3. Confira modelo, tamanho, série e letras na tela. Clique LIMPAR.
+4. Aguarde "Limpo! Pode retirar o HD" antes de desconectá-lo.
 
-COMO USAR
-1. Ligue o disco USB e espere ele aparecer na lista (atualiza sozinha a cada 3 s).
-2. Marque o disco (ou mais de um).
-3. Escolha o modo:
-   - "Limpar disco e deixar Não Alocado": apaga tudo e deixa o disco sem partição.
-   - "Formatação rápida": apaga tudo, cria uma partição GPT e formata (NTFS, exFAT ou FAT32),
-     com o rótulo e a letra que você escolher. FAT32 só serve para disco de até 32 GB;
-     acima disso use exFAT ou NTFS.
-4. Clique em "Executar nos discos selecionados" e confira na janela de confirmação o nome, o tamanho e o número do disco e confirme.
-   ATENÇÃO: tudo o que está no disco é apagado. Não dá para desfazer.
-5. Não retire o disco até aparecer "Concluído".
+A limpeza apaga tudo e deixa o disco não alocado. Em Configurações, é possível escolher formatação rápida. FAT32 só funciona até 32 GB.
 
-CUIDADO
-- Não troque discos USB entre a confirmação e o fim da operação: o app confere o número
-  do disco de novo antes de apagar, mas não o número de série.
+A limpeza automática inicia DESLIGADA. Ao ligá-la, confirme o aviso: cada HD/SSD elegível será apagado após 5 segundos. Use CANCELAR para impedir a operação. Somente discos classificados como HD fixo ou externo entram no automático; outros tipos pedem LIMPAR. Mais de um disco USB bloqueia a limpeza.
 
-SE DER ERRO
-- O app grava o log em %TEMP%\Limpador_USB_logs\ e mostra o caminho (dá para copiar).
-- "Acesso negado": feche o Explorer ou programas abertos no disco e tente de novo.
+Em caso de falha, copie o caminho do log mostrado na tela. Logs ficam em %TEMP%\Limpador_USB_logs\. Histórico e configurações ficam em %LOCALAPPDATA%\Limpador_USB\.

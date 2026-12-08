@@ -1,218 +1,68 @@
-<Window x:Class="Limpador_USB.MainWindow"
+﻿<Window x:Class="Limpador_USB.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Limpador / Formatador de HD e SSD USB"
-        Icon="/app.ico"
-        Height="680" Width="1080"
-        MinHeight="600" MinWidth="1000"
-        WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource WindowBg}"
-        FontFamily="Segoe UI">
+        Title="Limpador USB 3.0.0" Icon="/app.ico"
+        Width="720" Height="520" MinWidth="640" MinHeight="480"
+        WindowStartupLocation="CenterScreen" Background="#14181F" Foreground="#F4F6FA"
+        FontFamily="Segoe UI" Closing="Window_Closing">
     <Window.Resources>
-        <!-- Dynamic Brushes para Temas Light / Dark -->
-        <SolidColorBrush x:Key="WindowBg" Color="#F8FAFC"/>
-        <SolidColorBrush x:Key="CardBg" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="CardBorder" Color="#CBD5E1"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
-        <SolidColorBrush x:Key="TextSecondary" Color="#475569"/>
-        <SolidColorBrush x:Key="InputBg" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="InputFg" Color="#0F172A"/>
-        <SolidColorBrush x:Key="InputBorder" Color="#94A3B8"/>
-        <SolidColorBrush x:Key="HeaderBg" Color="#F1F5F9"/>
-        <SolidColorBrush x:Key="HeaderFg" Color="#334155"/>
-        <SolidColorBrush x:Key="RowBg" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="RowFg" Color="#0F172A"/>
-        <SolidColorBrush x:Key="RowSelectedBg" Color="#E0F2FE"/>
-        <SolidColorBrush x:Key="RowSelectedFg" Color="#0369A1"/>
-        <SolidColorBrush x:Key="BtnSecondaryBg" Color="#F1F5F9"/>
-        <SolidColorBrush x:Key="BtnSecondaryFg" Color="#1E293B"/>
-
-        <!-- Estilo global de TextBlock -->
-        <Style TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#F4F6FA"/></Style>
+        <Style TargetType="Button" BasedOn="{StaticResource DarkButton}"/>
+        <Style x:Key="SwitchStyle" TargetType="ToggleButton">
+            <Setter Property="Width" Value="56"/><Setter Property="Height" Value="28"/>
+            <Setter Property="Template">
+                <Setter.Value><ControlTemplate TargetType="ToggleButton">
+                    <Grid><Border x:Name="Track" CornerRadius="14" Background="#475569"/>
+                        <Ellipse x:Name="Thumb" Width="22" Height="22" HorizontalAlignment="Left" Margin="3" Fill="White"/>
+                    </Grid>
+                    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True">
+                        <Setter TargetName="Track" Property="Background" Value="#16A34A"/>
+                        <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                    </Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Track" Property="Opacity" Value="0.45"/><Setter TargetName="Thumb" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value>
+            </Setter>
         </Style>
-
-        <!-- Estilo global de RadioButton -->
-        <Style TargetType="RadioButton">
-            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
-        </Style>
-
-        <!-- Estilo global de GroupBox -->
-        <Style TargetType="GroupBox">
-            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
-            <Setter Property="Background" Value="{DynamicResource CardBg}"/>
-        </Style>
-
-        <!-- Estilo global de TextBox -->
-        <Style TargetType="TextBox">
-            <Setter Property="Background" Value="{DynamicResource InputBg}"/>
-            <Setter Property="Foreground" Value="{DynamicResource InputFg}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}"/>
-            <Setter Property="Padding" Value="4,2"/>
-        </Style>
-
-        <!-- Estilo de DataGridColumnHeader -->
-        <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="{DynamicResource HeaderBg}"/>
-            <Setter Property="Foreground" Value="{DynamicResource HeaderFg}"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="6,8"/>
-            <Setter Property="BorderThickness" Value="0,0,1,1"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}"/>
-        </Style>
-
-        <!-- Estilo de DataGridRow -->
-        <Style TargetType="DataGridRow">
-            <Setter Property="Background" Value="{DynamicResource RowBg}"/>
-            <Setter Property="Foreground" Value="{DynamicResource RowFg}"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                    <Setter Property="Background" Value="{DynamicResource RowSelectedBg}"/>
-                    <Setter Property="Foreground" Value="{DynamicResource RowSelectedFg}"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
-        <!-- Estilo de DataGridCell -->
-        <Style TargetType="DataGridCell">
-            <Setter Property="Foreground" Value="{DynamicResource RowFg}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Style.Triggers>
-                <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="Transparent"/>
-                    <Setter Property="Foreground" Value="{DynamicResource RowSelectedFg}"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <!-- DataTemplate para barra gráfica de espaço usado -->
-        <DataTemplate x:Key="CapacityProgressTemplate">
-            <Grid Margin="2,1">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <ProgressBar Grid.Column="0" Value="{Binding UsedPercentage}" Maximum="100" Height="14" 
-                             Foreground="#0284C7" Background="#E2E8F0" BorderThickness="0"/>
-                <TextBlock Grid.Column="1" Text="{Binding UsedStr}" Margin="6,0,0,0" FontSize="11" 
-                           VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
-            </Grid>
-        </DataTemplate>
     </Window.Resources>
-
-    <Grid x:Name="MainRootGrid" Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-
-        <!-- Topo: Título + Botão de Tema -->
-        <DockPanel Grid.Row="0" Margin="0,0,0,4">
-            <Button x:Name="BtnTheme" Content="🌙 Modo Escuro" Click="BtnTheme_Click" 
-                    Padding="10,4" DockPanel.Dock="Right" FontWeight="SemiBold" 
-                    Background="{DynamicResource BtnSecondaryBg}" Foreground="{DynamicResource BtnSecondaryFg}"/>
-            <TextBlock x:Name="TxtTitle" Text="Limpador / Formatador de HD e SSD conectados via USB" 
-                       FontSize="18" FontWeight="Bold"/>
-        </DockPanel>
-
-        <!-- Alerta -->
-        <TextBlock Grid.Row="1" Text="Atenção: esta ferramenta apaga permanentemente os discos selecionados. Use somente em HD/SSD externo via USB." 
-                   Foreground="#DC2626" FontWeight="Bold" FontSize="11.5" Margin="0,2,0,10"/>
-
-        <!-- Barra de Pesquisa Rápida -->
-        <DockPanel Grid.Row="2" Margin="0,0,0,8">
-            <TextBlock Text="🔍 Pesquisar:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,8,0"/>
-            <TextBox x:Name="TxtSearch" TextChanged="TxtSearch_TextChanged" Height="28" Padding="6,2" 
-                     ToolTip="Digite o nome, número do disco ou letra para filtrar..."/>
-        </DockPanel>
-
-        <!-- Tabela de Discos DataGrid -->
-        <DataGrid Grid.Row="3" x:Name="GridDisks" AutoGenerateColumns="False" CanUserAddRows="False"
-                  CanUserDeleteRows="False" SelectionMode="Extended" HeadersVisibility="Column"
-                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardBorder}"
-                  Background="{DynamicResource CardBg}" RowHeaderWidth="0" FontSize="12"
-                  MouseLeftButtonUp="GridDisks_MouseLeftButtonUp">
-            <DataGrid.Columns>
-                <DataGridCheckBoxColumn Header="Selecionado" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="95"/>
-                <DataGridTextColumn Header="Tipo" Binding="{Binding DiskIcon}" Width="45" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Disco" Binding="{Binding Number}" Width="50" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Nome / Modelo" Binding="{Binding FriendlyName}" Width="210" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Tamanho Total" Binding="{Binding SizeGB, StringFormat={}{0} GB}" Width="95" IsReadOnly="True"/>
-                
-                <!-- Coluna com Barra Gráfica de Ocupação -->
-                <DataGridTemplateColumn Header="Espaço Usado" CellTemplate="{StaticResource CapacityProgressTemplate}" Width="160"/>
-                
-                <DataGridTextColumn Header="Espaço Livre" Binding="{Binding FreeStr}" Width="90" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Letra" Binding="{Binding DriveLetters}" Width="65" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Partição" Binding="{Binding PartitionStyle}" Width="75" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Status" Binding="{Binding OperationalStatus}" Width="75" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Saúde" Binding="{Binding HealthStatus}" Width="75" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Somente Leitura" Binding="{Binding ReadOnlyStr}" Width="105" IsReadOnly="True"/>
-            </DataGrid.Columns>
-        </DataGrid>
-
-        <!-- Ação (Opções) -->
-        <GroupBox Grid.Row="4" Header="Ação" Margin="0,10,0,8" Padding="12" FontWeight="SemiBold">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <StackPanel Grid.Column="0">
-                    <RadioButton x:Name="RadioCleanOnly" Content="Limpar disco e deixar Não Alocado (equivalente ao clean do BAT)" 
-                                 GroupName="Mode" Margin="0,0,0,6"/>
-                    <RadioButton x:Name="RadioFormatQuick" Content="Formatação rápida: clean + criar partição + formatar + atribuir letra" 
-                                 GroupName="Mode" IsChecked="True"/>
-                </StackPanel>
-
-                <StackPanel Grid.Column="1" Orientation="Vertical" Margin="20,0,10,0" VerticalAlignment="Center">
-                    <TextBlock Text="Sistema de arquivos:" Margin="0,0,0,8"/>
-                    <TextBlock Text="Rótulo:" Margin="0,0,0,8"/>
-                    <TextBlock Text="Letra desejada:"/>
-                </StackPanel>
-
-                <StackPanel Grid.Column="2" Orientation="Vertical" VerticalAlignment="Center">
-                    <ComboBox x:Name="ComboFs" Width="120" Margin="0,0,0,4">
-                        <ComboBoxItem Content="NTFS" IsSelected="True"/>
-                        <ComboBoxItem Content="exFAT"/>
-                        <ComboBoxItem Content="FAT32"/>
-                    </ComboBox>
-                    <TextBox x:Name="TxtLabel" Text="FORMATADO" Width="120" Margin="0,0,0,4"/>
-                    <ComboBox x:Name="ComboDriveLetter" Width="120"/>
-                </StackPanel>
-            </Grid>
-        </GroupBox>
-
-        <!-- Botões -->
-        <DockPanel Grid.Row="5" Margin="0,4,0,4">
-            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                <Button x:Name="BtnRefresh" Content="Atualizar agora" Click="BtnRefresh_Click" Padding="12,6"
-                        Background="{DynamicResource BtnSecondaryBg}" Foreground="{DynamicResource BtnSecondaryFg}"/>
-                <Button x:Name="BtnSelectAll" Content="Selecionar todos" Click="BtnSelectAll_Click" Padding="12,6" Margin="6,0,0,0"
-                        Background="{DynamicResource BtnSecondaryBg}" Foreground="{DynamicResource BtnSecondaryFg}"/>
-                <Button x:Name="BtnUnselectAll" Content="Desmarcar todos" Click="BtnUnselectAll_Click" Padding="12,6" Margin="6,0,0,0"
-                        Background="{DynamicResource BtnSecondaryBg}" Foreground="{DynamicResource BtnSecondaryFg}"/>
-                <Button x:Name="BtnEject" Content="⏏️ Ejetar USB Selecionado" Click="BtnEject_Click" Padding="12,6" Margin="12,0,0,0"
-                        Background="#FEF3C7" Foreground="#92400E" FontWeight="SemiBold"/>
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border x:Name="DemoBanner" Grid.Row="0" Visibility="Collapsed" Background="#7C2D12" CornerRadius="5" Padding="6" Margin="0,0,0,8">
+            <TextBlock Text="DEMONSTRAÇÃO — nenhum disco é tocado" TextAlignment="Center" FontWeight="Bold"/>
+        </Border>
+        <DockPanel Grid.Row="1" Margin="0,0,0,10">
+            <Button x:Name="BtnSettings" Content="⚙ Configurações" DockPanel.Dock="Right" Click="Settings_Click"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Image Source="/app.ico" Width="28" Height="28" Margin="0,0,8,0"/>
+                <TextBlock Text="Limpador USB" FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="  v3.0.0" Foreground="#94A3B8" VerticalAlignment="Bottom"/>
             </StackPanel>
-
-            <Button x:Name="BtnExecute" Content="Executar nos discos selecionados" Click="BtnExecute_Click" 
-                    Padding="16,6" FontWeight="Bold" Background="#0284C7" Foreground="White" DockPanel.Dock="Right"/>
         </DockPanel>
-
-        <!-- Progress Bar -->
-        <ProgressBar Grid.Row="6" x:Name="Progress" Height="6" IsIndeterminate="True" Visibility="Collapsed" Margin="0,4,0,4"/>
-
-        <!-- Status -->
-        <TextBlock Grid.Row="7" x:Name="TxtStatus" Text="Iniciando..." Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,4,0,0"/>
+        <Border x:Name="StateCard" Grid.Row="2" Background="#1E2430" CornerRadius="14" Padding="20">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="580">
+                <TextBlock x:Name="TxtMain" Text="Aguardando HD…" FontSize="31" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap"/>
+                <TextBlock x:Name="TxtDetail" Text="Conecte um HD ou SSD no USB" FontSize="17" TextAlignment="Center" TextWrapping="Wrap" Margin="0,16,0,0"/>
+                <TextBlock x:Name="TxtExtra" FontSize="12" Foreground="#CBD5E1" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+                <ProgressBar x:Name="Progress" Height="8" IsIndeterminate="True" Visibility="Collapsed" Margin="0,20,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                    <Button x:Name="BtnPrimary" Content="LIMPAR" Style="{StaticResource ActionButton}" Click="Primary_Click" Visibility="Collapsed" Margin="0,0,10,0"/>
+                    <Button x:Name="BtnSecondary" Content="Não limpar" Click="Secondary_Click" Visibility="Collapsed"/>
+                    <Button x:Name="BtnCopy" Content="Copiar caminho do log" Click="Copy_Click" Visibility="Collapsed"/>
+                </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Grid Grid.Row="3" Margin="0,10,0,10">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <ToggleButton x:Name="ToggleAuto" Style="{StaticResource SwitchStyle}" Checked="Auto_Changed" Unchecked="Auto_Changed"/>
+                <TextBlock Text="Limpeza automática" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+            <TextBlock x:Name="TxtMode" Grid.Column="1" Margin="10,0,0,0" Text="Modo: só limpar" VerticalAlignment="Center" FontSize="14" TextTrimming="CharacterEllipsis"/>
+        </Grid>
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="145"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="TxtCount" Grid.Column="0" Text="Limpos hoje: 0" Foreground="#94A3B8"/>
+            <TextBlock x:Name="TxtLast" Grid.Column="1" Margin="10,0,0,0" Text="Último: —" Foreground="#94A3B8" TextTrimming="CharacterEllipsis"/>
+        </Grid>
     </Grid>
 </Window>
